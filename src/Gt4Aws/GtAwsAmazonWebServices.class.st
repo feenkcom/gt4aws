@@ -101,7 +101,8 @@ GtAwsAmazonWebServices >> cloudformationListStackResourcesFor: aStackId [
 					operation: 'list-stack-resources';
 					add: (GtAwsCliArgument new
 							key: 'stack-name';
-							value: aStackId)).
+							value: aStackId);
+					yourself).
 
 	^ GtAwsCloudFormationStackResourceGroup
 		withAll: (((STONJSON fromString: output) at: 'StackResourceSummaries')
@@ -138,7 +139,8 @@ GtAwsAmazonWebServices >> codePipelineGetPipeline: aName [
 					operation: 'get-pipeline';
 					add: (GtAwsCliArgument new
 							key: 'name';
-							value: aName)).
+							value: aName);
+					yourself).
 
 	^ (GtAwsCPPipelineStages
 		fromDictionary: ((STONJSON fromString: output) at: 'pipeline')) client: self
@@ -153,7 +155,8 @@ GtAwsAmazonWebServices >> codePipelineGetPipelineState: aName [
 					operation: 'get-pipeline-state';
 					add: (GtAwsCliArgument new
 							key: 'name';
-							value: aName)).
+							value: aName);
+					yourself).
 
 	^ GtAwsCPPipelineStatus
 		withAll: (((STONJSON fromString: output) at: 'stageStates')
@@ -195,7 +198,8 @@ GtAwsAmazonWebServices >> deleteAllInS3Url: s3Url [
 				add: (GtAwsCliFlag new name: 'recursive');
 				add: (GtAwsCliArgument new
 						key: 'exclude';
-						value: ''))
+						value: '');
+				yourself)
 ]
 
 { #category : #'gt - extensions' }
@@ -220,7 +224,8 @@ GtAwsAmazonWebServices >> ec2GetInstance: anId [
 					operation: 'describe-instances';
 					add: (GtAwsCliArgument new
 								key: 'instance-ids';
-								value: anId)).
+								value: anId);
+					yourself).
 
 	^ GtAwsEc2Instance
 		fromDictionary: (((STONJSON fromString: output) at: 'Reservations') first at: 'Instances') first
@@ -406,7 +411,8 @@ GtAwsAmazonWebServices >> lambdaGetFunction: anId [
 					operation: 'get-function';
 					add: (GtAwsCliArgument new
 								key: 'function-name';
-								value: anId)).
+								value: anId);
+					yourself).
 
 	^ (GtAwsLambdaFunction fromDictionary: (STONJSON fromString: output))
 		client: self
@@ -421,7 +427,8 @@ GtAwsAmazonWebServices >> lambdaListFunctionTagsFor: anArn [
 					operation: 'list-tags';
 					add: (GtAwsCliArgument new
 								key: 'resource';
-								value: anArn)).
+								value: anArn);
+					yourself).
 
 	^ (STONJSON fromString: output) at: 'Tags'
 ]
@@ -469,7 +476,8 @@ GtAwsAmazonWebServices >> primEc2Command: operation instanceId: aString [
 				operation: operation;
 				add: (GtAwsCliArgument new
 							key: 'instance-ids';
-							value: aString))
+							value: aString);
+				yourself)
 ]
 
 { #category : #'gt - extensions' }
@@ -486,7 +494,8 @@ GtAwsAmazonWebServices >> rdsDescribeInstance: anId [
 					operation: 'describe-db-instances';
 					add: (GtAwsCliArgument new
 								key: 'db-instance-identifier';
-								value: anId)).
+								value: anId);
+					yourself).
 
 	^ GtAwsRDSInstance new
 		client: self;
@@ -554,7 +563,8 @@ GtAwsAmazonWebServices >> s3ListTagsForBucket: aName [
 					operation: 'get-bucket-tagging';
 					add: (GtAwsCliArgument new
 								key: 'bucket';
-								value: aName)).
+								value: aName);
+					yourself).
 
 	^ (STONJSON fromString: output) at: 'TagSet'
 ]
@@ -654,7 +664,8 @@ GtAwsAmazonWebServices >> sqsGetQueueAttributes: aQueueId [
 							value: aQueueId);
 					add: (GtAwsCliArgument new
 							key: 'attribute-names';
-							value: 'All')).
+							value: 'All');
+					yourself).
 
 	^ GtAwsSQSQueue new
 		client: self;
@@ -671,7 +682,8 @@ GtAwsAmazonWebServices >> sqsListQueueTagsFor: aUrl [
 					operation: 'list-queue-tags';
 					add: (GtAwsCliArgument new
 							key: 'queue-url';
-							value: aUrl)).
+							value: aUrl);
+					yourself).
 
 	^ output
 		ifEmpty: [ Dictionary new ]
