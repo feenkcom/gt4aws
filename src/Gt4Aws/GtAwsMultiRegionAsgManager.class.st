@@ -56,8 +56,9 @@ GtAwsMultiRegionAsgManager >> groupDescriptions [
 
 	"Iterating over the #values takes a copy of the dictionary,
 	removing the need to use the mutex."
-	regionManagers values do: [ :regionManager |
-		regionManager descriptionCache keepAlive ].
+	regionManagers values do: [ :regionManager | | cache |
+		cache := regionManager descriptionCache.
+		cache state = #stopped ifFalse: [ cache keepAlive ] ].
 	^ groupDescriptions
 ]
 
