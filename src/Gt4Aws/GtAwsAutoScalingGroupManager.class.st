@@ -18,20 +18,24 @@ Class {
 
 { #category : #accessing }
 GtAwsAutoScalingGroupManager class >> descriptionCacheForRegion: regionName group: groupName [
-
-	^ self descriptionMutex critical: [ self descriptionCaches
-		at: (self descriptionKeyForRegion: regionName group: groupName)
-		ifAbsentPut: [ | cacheObject |
-			cacheObject := GtUpdatingTimeCachedObject
-				get: [ GtRrWorker isCommandLineWorker ifTrue: 
-					[ cacheObject stop.
-					Processor activeProcess terminate ].
-					(GtAwsDescribeAutoscalingGroupsCommand new
-						groupName: groupName;
-						region: regionName;
-						executeWithStonRetry) first ]
-				timeout: 20 seconds
-				active: 5 minutes ] ]
+	^self descriptionMutex critical: 
+			[self descriptionCaches
+				at: (self descriptionKeyForRegion: regionName group: groupName)
+				ifAbsentPut: 
+					[GtUpdatingTimeCachedObject
+						get: 
+							[:cacheObject |
+							GtRrWorker isCommandLineWorker
+								ifTrue: 
+									[cacheObject stop.
+									nil]
+								ifFalse: 
+									[((GtAwsDescribeAutoscalingGroupsCommand new)
+										groupName: groupName;
+										region: regionName;
+										executeWithStonRetry) first]]
+						timeout: 20 seconds
+						active: 5 minutes]]
 ]
 
 { #category : #'private - accessing' }
